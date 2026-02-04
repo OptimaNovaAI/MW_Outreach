@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptimaNova AI | Outreach Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B2A4A;
+  --navy-light: #253A5E;
+  --gold: #D4A843;
+  --gold-light: #E8C97A;
+  --white: #FFFFFF;
+  --bg: #F0F2F5;
+  --card: #FFFFFF;
+  --text: #2C3E50;
+  --text-light: #7F8C8D;
+  --green: #27AE60;
+  --green-bg: #E8F8F0;
+  --orange: #F39C12;
+  --orange-bg: #FEF5E7;
+  --red: #E74C3C;
+  --red-bg: #FDEDEC;
+  --blue: #3498DB;
+  --blue-bg: #EBF5FB;
+  --purple: #8E44AD;
+  --purple-bg: #F4ECF7;
+  --gray: #95A5A6;
+  --border: #E8EAED;
+  --shadow: 0 2px 12px rgba(27,42,74,0.08);
+  --shadow-hover: 0 8px 24px rgba(27,42,74,0.14);
+  --radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  background: var(--gold);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.last-updated {
+  color: rgba(255,255,255,0.6);
+  font-size: 12px;
+}
+
+.refresh-btn {
+  background: rgba(212,168,67,0.15);
+  border: 1px solid rgba(212,168,67,0.3);
+  color: var(--gold-light);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.refresh-btn:hover {
+  background: rgba(212,168,67,0.25);
+  border-color: var(--gold);
+}
+
+/* MAIN LAYOUT */
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 40px 60px;
+}
+
+/* KPI ROW */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: all 0.25s ease;
+  cursor: default;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.kpi-card:nth-child(1)::before { background: var(--navy); }
+.kpi-card:nth-child(2)::before { background: var(--blue); }
+.kpi-card:nth-child(3)::before { background: var(--green); }
+.kpi-card:nth-child(4)::before { background: var(--gold); }
+.kpi-card:nth-child(5)::before { background: var(--red); }
+.kpi-card:nth-child(6)::before { background: var(--orange); }
+
+.kpi-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.kpi-value.rate { color: var(--gold); }
+.kpi-value.hot { color: var(--red); }
+.kpi-value.due { color: var(--orange); }
+
+/* CONTENT GRID */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+
+.card-body {
+  padding: 20px 24px;
+}
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+/* CONTACT TABLE */
+.table-wrapper {
+  overflow-x: auto;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+th {
+  background: #F8F9FA;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-light);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tr:hover td { background: #FAFBFC; }
+
+.contact-name {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.contact-org {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* STATUS BADGES */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.badge-sent { background: var(--blue-bg); color: var(--blue); }
+.badge-opened { background: var(--purple-bg); color: var(--purple); }
+.badge-read { background: var(--orange-bg); color: var(--orange); }
+.badge-replied { background: var(--green-bg); color: var(--green); }
+.badge-noresponse { background: #F2F3F4; color: var(--gray); }
+.badge-bounced { background: var(--red-bg); color: var(--red); }
+
+.badge-hot { background: var(--red-bg); color: var(--red); }
+.badge-warm { background: var(--orange-bg); color: var(--orange); }
+.badge-cold { background: var(--blue-bg); color: var(--blue); }
+.badge-unknown { background: #F2F3F4; color: var(--gray); }
+
+/* CHANNEL TAG */
+.channel-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.channel-email { background: #EBF5FB; color: #2980B9; }
+.channel-linkedin { background: #E8F0FE; color: #0077B5; }
+
+/* SIDEBAR PANELS */
+.sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ACTION ITEMS */
+.action-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.action-item:last-child { border-bottom: none; }
+
+.action-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.action-dot.urgent { background: var(--red); }
+.action-dot.normal { background: var(--orange); }
+.action-dot.low { background: var(--blue); }
+
+.action-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.action-meta {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* STATUS CHART */
+.chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.chart-bar-bg {
+  flex: 1;
+  height: 28px;
+  background: #F2F3F4;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.chart-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  min-width: 30px;
+}
+
+.chart-bar-fill span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.bar-sent { background: var(--blue); }
+.bar-opened { background: var(--purple); }
+.bar-read { background: var(--orange); }
+.bar-replied { background: var(--green); }
+.bar-noresponse { background: var(--gray); }
+
+/* QUICK LOG */
+.quick-log-section {
+  margin-top: 0;
+}
+
+.log-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 120px 2fr auto;
+  gap: 10px;
+  align-items: end;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: #FAFBFC;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.log-submit {
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.log-submit:hover {
+  background: var(--navy-light);
+  transform: translateY(-1px);
+}
+
+.log-entries {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.log-entry:hover { background: #FAFBFC; }
+
+.log-time {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 600;
+  min-width: 70px;
+}
+
+.log-channel-icon {
+  font-size: 14px;
+  width: 24px;
+  text-align: center;
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  width: 200px;
+  padding: 8px 12px 8px 32px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.search-box input::placeholder { color: rgba(255,255,255,0.4); }
+.search-box input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.12);
+  width: 260px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.4);
+  font-size: 14px;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-light);
+}
+
+.empty-state-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.kpi-card, .card {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.kpi-card:nth-child(2) { animation-delay: 0.05s; }
+.kpi-card:nth-child(3) { animation-delay: 0.1s; }
+.kpi-card:nth-child(4) { animation-delay: 0.15s; }
+.kpi-card:nth-child(5) { animation-delay: 0.2s; }
+.kpi-card:nth-child(6) { animation-delay: 0.25s; }
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .kpi-row { grid-template-columns: repeat(3, 1fr); }
+  .content-grid { grid-template-columns: 1fr; }
+  .main { padding: 20px; }
+}
+
+@media (max-width: 768px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .header { padding: 16px 20px; flex-direction: column; gap: 12px; }
+  .log-form { grid-template-columns: 1fr 1fr; }
+}
+
+/* Toast notifications */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background: var(--navy);
+  color: var(--white);
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-success { border-left: 4px solid var(--green); }
+.toast-info { border-left: 4px solid var(--blue); }
+
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(10px); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo-mark">O</div>
+    <div>
+      <h1>Outreach Command Center</h1>
+      <div class="header-subtitle">Marcus Wilson | Strategic Partnerships</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="search-box">
+      <span class="search-icon">&#x1F50D;</span>
+      <input type="text" id="globalSearch" placeholder="Search contacts..." oninput="filterContacts()">
+    </div>
+    <span class="last-updated" id="lastUpdated"></span>
+    <button class="refresh-btn" onclick="refreshData()">&#x21BB; Refresh</button>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- KPI ROW -->
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <!-- CONTENT GRID -->
+  <div class="content-grid">
+    <!-- LEFT: Contact Table -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Outreach Pipeline</span>
+        <div class="filter-bar" id="filterBar"></div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Contact</th>
+              <th>Channel</th>
+              <th>Outreach Date</th>
+              <th>Status</th>
+              <th>Interest</th>
+              <th>Next Action</th>
+            </tr>
+          </thead>
+          <tbody id="contactTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT: Sidebar -->
+    <div class="sidebar-stack">
+      <!-- Action Items -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">&#x26A1; Action Items</span>
+          <span style="font-size:12px;color:var(--text-light)" id="actionCount"></span>
+        </div>
+        <div class="card-body" id="actionItems"></div>
+      </div>
+
+      <!-- Status Distribution -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">&#x1F4CA; Status Distribution</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-bars" id="statusChart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK LOG -->
+  <div class="card quick-log-section">
+    <div class="card-header">
+      <span class="card-title">&#x270F;&#xFE0F; Quick Activity Log</span>
+      <span style="font-size:12px;color:var(--text-light)" id="logCount"></span>
+    </div>
+    <div class="log-form">
+      <div class="form-group">
+        <label>Contact Name</label>
+        <input type="text" id="logName" placeholder="Who did you reach?">
+      </div>
+      <div class="form-group">
+        <label>Action Taken</label>
+        <input type="text" id="logAction" placeholder="e.g. Sent follow-up email">
+      </div>
+      <div class="form-group">
+        <label>Channel</label>
+        <select id="logChannel">
+          <option value="Email">Email</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Phone">Phone</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <input type="text" id="logNotes" placeholder="Any details to remember...">
+      </div>
+      <button class="log-submit" onclick="addLogEntry()">Log It</button>
+    </div>
+    <div class="log-entries" id="logEntries"></div>
+  </div>
+
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ============ DATA LAYER ============
+const contacts = [
+  { name: "Roseann Bongiovanni", title: "Executive Director", org: "GreenRoots (Chelsea, MA)", email: "RoseannB@greenrootsej.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Daria Gere", title: "Executive Director", org: "WATCH CDC (Waltham, MA)", email: "daria@watchcdc.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Brandon Johns", title: "Executive Director", org: "Virginia Organizing (VA)", email: "bjohns@virginiaorganizing.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: 'Uyen "Winn" Khuong', title: "Executive Director", org: "Action Together New Jersey (NJ)", email: "info@atnj.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Leigh-Anne Cole", title: "Executive Director", org: "Community Action Works (MA/NE)", email: "leigh-anne@communityactionworks.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Dr. Mariana Izraelson", title: "Executive Director", org: "Grassroots Crisis Intervention (MD)", email: "mariana@grassrootscrisis.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Ray Gagne", title: "Exec Director / Lead Organizer", org: "RI Organizing Project (RI)", email: "riorgproj@gmail.com", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Jesse Graham", title: "Co-Director", org: "Maine People's Alliance (ME)", email: "jesse@mainepeoplesalliance.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Becky Smith", title: "State Director (MA)", org: "Clean Water Action (MA)", email: "bsmith@cleanwater.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" },
+  { name: "Dolly", title: "Staff contact", org: "Down Home North Carolina (NC)", email: "Dolly@downhomenc.org", channel: "LinkedIn", date: "2026-01-28", status: "Sent", interest: "Unknown", nextAction: "Awaiting response", followUp: "Pending" }
+];
+
+let activeFilter = "All";
+let logEntries = [];
+
+// ============ RENDER FUNCTIONS ============
+function renderKPIs() {
+  const total = contacts.length;
+  const sent = contacts.filter(c => ["Sent","Opened","Read","Replied"].includes(c.status)).length;
+  const replied = contacts.filter(c => c.status === "Replied").length;
+  const rate = sent > 0 ? ((replied / sent) * 100).toFixed(1) + "%" : "0%";
+  const hot = contacts.filter(c => c.interest === "Hot").length;
+  const followUps = contacts.filter(c => c.followUp === "Pending").length;
+
+  const kpis = [
+    { label: "Total Contacts", value: total, cls: "" },
+    { label: "Outreach Sent", value: sent, cls: "" },
+    { label: "Responses", value: replied, cls: "" },
+    { label: "Response Rate", value: rate, cls: "rate" },
+    { label: "Hot Leads", value: hot, cls: "hot" },
+    { label: "Follow-Ups Due", value: followUps, cls: "due" }
+  ];
+
+  document.getElementById('kpiRow').innerHTML = kpis.map(k => `
+    <div class="kpi-card">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value ${k.cls}">${k.value}</div>
+    </div>
+  `).join('');
+}
+
+function renderFilters() {
+  const statuses = ["All", "Sent", "Opened", "Read", "Replied", "No Response"];
+  document.getElementById('filterBar').innerHTML = statuses.map(s => `
+    <button class="filter-btn ${s === activeFilter ? 'active' : ''}" onclick="setFilter('${s}')">${s}</button>
+  `).join('');
+}
+
+function renderTable() {
+  const search = document.getElementById('globalSearch').value.toLowerCase();
+  let filtered = contacts;
+
+  if (activeFilter !== "All") {
+    filtered = filtered.filter(c => c.status === activeFilter);
+  }
+  if (search) {
+    filtered = filtered.filter(c =>
+      c.name.toLowerCase().includes(search) ||
+      c.org.toLowerCase().includes(search) ||
+      c.email.toLowerCase().includes(search)
+    );
+  }
+
+  if (filtered.length === 0) {
+    document.getElementById('contactTable').innerHTML = `
+      <tr><td colspan="6">
+        <div class="empty-state">
+          <div class="empty-state-icon">&#x1F50E;</div>
+          <div>No contacts match your filter.</div>
+        </div>
+      </td></tr>`;
+    return;
+  }
+
+  document.getElementById('contactTable').innerHTML = filtered.map(c => {
+    const statusClass = c.status.toLowerCase().replace(/\s/g, '');
+    const interestClass = c.interest.toLowerCase();
+    const channelClass = c.channel.toLowerCase();
+    const channelIcon = c.channel === "Email" ? "&#x2709;" : c.channel === "LinkedIn" ? "&#x1F517;" : "&#x260E;";
+
+    return `<tr>
+      <td>
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-org">${c.org}</div>
+      </td>
+      <td><span class="channel-tag channel-${channelClass}">${channelIcon} ${c.channel}</span></td>
+      <td style="font-size:13px;color:var(--text-light)">${formatDate(c.date)}</td>
+      <td><span class="badge badge-${statusClass}">${c.status}</span></td>
+      <td><span class="badge badge-${interestClass}">${c.interest}</span></td>
+      <td style="font-size:12px;color:var(--text)">${c.nextAction}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderActionItems() {
+  const pending = contacts.filter(c => c.followUp === "Pending");
+  const today = new Date();
+
+  if (pending.length === 0) {
+    document.getElementById('actionItems').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">&#x2705;</div>
+        <div>All caught up. Nice work.</div>
+      </div>`;
+    document.getElementById('actionCount').textContent = "0 items";
+    return;
+  }
+
+  const daysSince = (dateStr) => {
+    const d = new Date(dateStr);
+    return Math.floor((today - d) / (1000 * 60 * 60 * 24));
+  };
+
+  document.getElementById('actionCount').textContent = `${pending.length} items`;
+  document.getElementById('actionItems').innerHTML = pending.slice(0, 6).map(c => {
+    const days = daysSince(c.date);
+    const urgency = days > 5 ? "urgent" : days > 3 ? "normal" : "low";
+    return `<div class="action-item">
+      <div class="action-dot ${urgency}"></div>
+      <div>
+        <div class="action-text">Follow up with <strong>${c.name}</strong></div>
+        <div class="action-meta">${c.org} &middot; ${days} days since outreach &middot; ${c.channel}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderStatusChart() {
+  const total = contacts.length;
+  const statusCounts = {};
+  ["Sent", "Opened", "Read", "Replied", "No Response"].forEach(s => {
+    statusCounts[s] = contacts.filter(c => c.status === s).length;
+  });
+
+  const barColors = {
+    "Sent": "bar-sent",
+    "Opened": "bar-opened",
+    "Read": "bar-read",
+    "Replied": "bar-replied",
+    "No Response": "bar-noresponse"
+  };
+
+  document.getElementById('statusChart').innerHTML = Object.entries(statusCounts).map(([status, count]) => {
+    const pct = total > 0 ? (count / total * 100) : 0;
+    return `<div class="chart-row">
+      <span class="chart-label">${status}</span>
+      <div class="chart-bar-bg">
+        <div class="chart-bar-fill ${barColors[status]}" style="width:${Math.max(pct, 5)}%">
+          <span>${count}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderLogEntries() {
+  document.getElementById('logCount').textContent = `${logEntries.length} entries`;
+  if (logEntries.length === 0) {
+    document.getElementById('logEntries').innerHTML = `
+      <div class="empty-state" style="padding:24px">
+        <div style="font-size:13px">No activity logged yet. Use the form above to start tracking.</div>
+      </div>`;
+    return;
+  }
+
+  document.getElementById('logEntries').innerHTML = logEntries.map(e => {
+    const icon = e.channel === "Email" ? "&#x2709;" : e.channel === "LinkedIn" ? "&#x1F517;" : "&#x260E;";
+    return `<div class="log-entry">
+      <span class="log-time">${e.time}</span>
+      <span class="log-channel-icon">${icon}</span>
+      <strong style="min-width:120px">${e.name}</strong>
+      <span style="color:var(--text)">${e.action}</span>
+      <span style="color:var(--text-light);font-size:12px;margin-left:auto">${e.notes || ''}</span>
+    </div>`;
+  }).join('');
+}
+
+// ============ INTERACTIONS ============
+function setFilter(status) {
+  activeFilter = status;
+  renderFilters();
+  renderTable();
+}
+
+function filterContacts() {
+  renderTable();
+}
+
+function addLogEntry() {
+  const name = document.getElementById('logName').value.trim();
+  const action = document.getElementById('logAction').value.trim();
+  const channel = document.getElementById('logChannel').value;
+  const notes = document.getElementById('logNotes').value.trim();
+
+  if (!name || !action) {
+    showToast("Please enter a contact name and action.", "info");
+    return;
+  }
+
+  const now = new Date();
+  const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+  logEntries.unshift({ name, action, channel, notes, time });
+  renderLogEntries();
+
+  // Clear form
+  document.getElementById('logName').value = '';
+  document.getElementById('logAction').value = '';
+  document.getElementById('logNotes').value = '';
+
+  showToast(`Logged: ${action} for ${name}`, "success");
+}
+
+function refreshData() {
+  showToast("Dashboard refreshed.", "info");
+  updateTimestamp();
+  renderAll();
+}
+
+function showToast(message, type) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  const icon = type === "success" ? "&#x2705;" : "&#x2139;&#xFE0F;";
+  toast.innerHTML = `<span>${icon}</span> ${message}`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function updateTimestamp() {
+  const now = new Date();
+  document.getElementById('lastUpdated').textContent =
+    `Updated ${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+}
+
+function renderAll() {
+  renderKPIs();
+  renderFilters();
+  renderTable();
+  renderActionItems();
+  renderStatusChart();
+  renderLogEntries();
+}
+
+// ============ INIT ============
+updateTimestamp();
+renderAll();
+</script>
+</body>
+</html>
